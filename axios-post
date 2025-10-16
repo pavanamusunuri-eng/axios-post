@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axios POST Request</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body style="font-family: Arial; margin: 40px;">
+  <h2>Add New Post</h2>
+
+  <form id="postForm">
+    <input type="text" id="title" placeholder="Enter Title" required><br><br>
+    <textarea id="body" placeholder="Enter Body" required></textarea><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="message"></p>
+  <div id="output" style="background:#f2f2f2; padding:10px; margin-top:20px; border-radius:8px;"></div>
+
+  <script>
+    document.getElementById("postForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value;
+      const body = document.getElementById("body").value;
+      const message = document.getElementById("message");
+      const output = document.getElementById("output");
+
+      axios.post("https://jsonplaceholder.typicode.com/posts", {
+        title: title,
+        body: body,
+        userId: 1
+      })
+      .then(res => {
+        console.log(res.data);
+        message.textContent = "Post added successfully!";
+        output.innerHTML = `
+          <b>ID:</b> ${res.data.id}<br>
+          <b>Title:</b> ${res.data.title}<br>
+          <b>Body:</b> ${res.data.body}<br>
+          <b>UserID:</b> ${res.data.userId}
+        `;
+      })
+      .catch(() => {
+        message.textContent = "Failed to add post!";
+      });
+    });
+  </script>
+</body>
+</html>
